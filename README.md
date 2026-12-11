@@ -26,6 +26,8 @@ python main.py https://example.com/product --csv prices.csv
 
 Check the site's terms and request limits before tracking a page.
 
+For optional email alerts, copy `.env.example` values into your shell environment. `SMTP_HOST`, `ALERT_FROM`, and `ALERT_TO` enable alerts; credentials are optional and should never be committed. The example file contains no secrets.
+
 ## How it works
 
 HTML text is parsed and the first currency amount is recorded with an ISO timestamp. An email alert can be configured through environment variables.
@@ -33,8 +35,11 @@ HTML text is parsed and the first currency amount is recorded with an ISO timest
 ## Project structure
 
 ```text
-main.py
-tests/
+06-price-tracker/
+├── main.py
+├── .env.example
+└── tests/
+    └── test_price_tracker.py
 ```
 
 ## Running the tests
